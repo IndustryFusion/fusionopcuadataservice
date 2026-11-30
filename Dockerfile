@@ -3,7 +3,7 @@
 # lives in /src and reads its config from ../resources (/resources) by default.
 
 # ---- build stage ----
-FROM python:3.12.16-slim-bookworm AS builder
+FROM python:3.12.16-slim-trixie AS builder
 
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -15,7 +15,7 @@ COPY requirements.txt /
 RUN pip install -r /requirements.txt
 
 # ---- runtime stage ----
-FROM python:3.12.16-slim-bookworm
+FROM python:3.12.16-slim-trixie
 
 RUN useradd -m -u 10001 appuser
 
