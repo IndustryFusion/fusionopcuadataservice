@@ -12,10 +12,15 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt /
-RUN pip install -r /requirements.txt
+RUN pip install -r /requirements.txt && python -m pip uninstall -y pip
 
 # ---- runtime stage ----
 FROM python:3.12.16-slim-trixie
+# Runtime: Debian security fixes newer than the base image (apt-get upgrade), and
+# no pip. Nothing installs packages at runtime, so pip's own advisories stay out.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && apt-get clean && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip
 
 RUN useradd -m -u 10001 appuser
 
